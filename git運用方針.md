@@ -8,8 +8,8 @@ gitの運用方針を整理
 | branch | 用途 | 作業者 |
 | ---- | ---- | ---- |
 | main | 本番リリース用ブランチ<br>直接編集不可、developからのマージのみ許可 | ライブラリ管理者 |
-| ita, itb, st, etc... | 検証環境用ブランチ<br>developブランチを親として作成、環境依存のあるファイルは直接編集して管理する。 | ライブラリ管理者 |
-| develop | 開発ベースブランチ<br>デフォルトブランチに設定する | ライブラリ管理者 |
+| develop | 開発ベースブランチ<br>mainブランチを親として作成、デフォルトブランチに設定する | ライブラリ管理者 |
+| ita, itb, st, etc... | 検証環境用ブランチ<br>developブランチを親として作成、環境依存のあるファイルは直接編集して管理する。<br>変更の取り込みはdevelopからプルして最新を反映させる。<br>※developへのマージはNG | ライブラリ管理者 |
 | feature | 個人開発ブランチ<br>developブランチへマージしたfeatureブランチはリモートブランチから削除すること | 開発者 |
 
 
@@ -37,7 +37,22 @@ gitの運用方針を整理
 
  - コミットメッセージルール
 
-    ここ要検討
+    .gitmessageを設定
+
+    ```
+    git config --local commit.template .gitmessage
+    ``` 
+
+    `git commit -m`を使用せず以下を実行すると.gitmessageに記載されたテンプレートが表示される
+
+    ```
+    git commit
+    ```
+
+   エディタが開くのでメッセージを入力し、`:wq`で閉じる
+
+    ![gitcommit1](https://github.com/hiroyalab/gitflow/wiki/images/gitcommit1.png)
+
 
 
 ### 検証環境用ブランチ
@@ -54,7 +69,7 @@ gitの運用方針を整理
 
     IDE等で更新、commit、push
 
-    ![update](update.png)
+    ![update](https://github.com/hiroyalab/gitflow/wiki/images/update.png)
 
 1. developの最新を取り込む
 
@@ -67,7 +82,7 @@ gitの運用方針を整理
 
     これもIDE等で更新、commit、push
     
-    ![conflict](conflict.png)
+    ![conflict](https://github.com/hiroyalab/gitflow/wiki/images/conflict.png)
 
 ***
 ***
@@ -114,7 +129,7 @@ gitの運用方針を整理
 
    gitのタグからリリースの作成「Create release from tag」
 
-   ![release1](release1.png)
+   ![release1](https://github.com/hiroyalab/gitflow/wiki/images/release1.png)
 
 
    リリース情報を記載してリリース
@@ -136,10 +151,88 @@ gitの運用方針を整理
    ```
    Full Changelogは下図の「Generate release notes」をクリックすると自動で出来る
 
-   ![release2](release2.png)
+   ![release2](https://github.com/hiroyalab/gitflow/wiki/images/release2.png)
 
 ***
 ***
+
+## VSCodeでのgit利用方法
+
+1. リポジトリのクローン
+
+   cloneは普通にCLIで適当なディレクトリに作成する
+   ```
+   git clone https://github.com/hiroyalab/gitflow.git
+   ```
+
+1. 個人ローカルブランチの作成
+
+   クローンしたリポジトリをVSCodeで開いて
+
+   ブランチの作成
+
+   1. ソース管理 → メニュー → ブランチ → ブランチの作成元
+   ![vscode1](https://github.com/hiroyalab/gitflow/wiki/images/vscode1.png)
+
+   1. リモート ブランチの作成元を指定（`origin/develop`）
+   ![vscode2](https://github.com/hiroyalab/gitflow/wiki/images/vscode2.png)
+
+   1. ローカル ブランチ名を記入
+   ![vscode3](https://github.com/hiroyalab/gitflow/wiki/images/vscode3.png)
+
+   1. ブランチの変更を確認（ウィンドウの左下が現在のブランチ）
+   ![vscode4](https://github.com/hiroyalab/gitflow/wiki/images/vscode4.png)
+
+1. 変更のコミット
+
+   1. コミットの前に、developの最新を取り込む
+
+      これをしておかないと、他の変更がある際にマージコミットが挟んじゃうのでやっておく
+
+      ソース管理 → メニュー → プル、プッシュ → 指定元からプル
+      ![vscode11](https://github.com/hiroyalab/gitflow/wiki/images/vscode11.png)
+      
+      プル元のリモート ブランチ（`origin/develop`）を指定
+      ![vscode12]https://github.com/hiroyalab/gitflow/wiki/(images/vscode12.png)
+
+   1. 変更の確認してステージにあげる
+
+      サイドメニューのソース管理で確認
+
+      `+`をクリックするとステージにあげる
+      ![vscode5](https://github.com/hiroyalab/gitflow/wiki/images/vscode5.png)
+      ステージされているファイルを確認
+      ![vscode6](https://github.com/hiroyalab/gitflow/wiki/images/vscode6.png)
+   
+   1. コミット
+
+      [.gitmessageを設定](#個人開発ブランチ)をしていない場合は実施する
+      
+      ターミナルをあげて、コマンド実行
+      ```
+      git config --local commit.template .gitmessage
+      ```
+      ![vscode7](https://github.com/hiroyalab/gitflow/wiki/images/vscode7.png)
+
+      メッセージ欄を空にした状態で`コミット`を押下する
+
+      COMMIT_EDITMSGが開かれるのでコミットメッセージを入力し、Ctrl+sで保存してタブを閉じてコミット完了
+      ![vscode8](https://github.com/hiroyalab/gitflow/wiki/images/vscode8.png)
+
+   1. リモート ブランチへプッシュ
+
+      コミットが完了すると`Branch の発行`ボタンが出るので押下
+
+      初回以降は`変更の同期`ボタンになる
+      ![vscode9](https://github.com/hiroyalab/gitflow/wiki/images/vscode9.png)
+
+      リモートのgit上にブランチが作成されていることを確認
+      ![vscode10](https://github.com/hiroyalab/gitflow/wiki/images/vscode10.png)
+
+
+***
+***
+
 
 ## リポジトリ設定(settings)
 [個人開発用のGitHubリポジトリで設定した項目たち](https://peno022.hatenablog.com/entry/github-repository-settings)
@@ -219,3 +312,6 @@ gitの運用方針を整理
  - [【Git】コンフリクト(conflict)が発生しても大丈夫な対処法まとめ](https://qiita.com/shizen-shin/items/391aac7b9febaf11bde6)
  - [git tagの仕様・使い方](https://www.kagoya.jp/howto/rentalserver/webtrend/gittag/)
  - [文字の色コード](https://www.colordic.org/w)
+ - [gitmessageの設定方法](https://qiita.com/hhujk5/items/09d2d8aa299528f03ed2)
+ - [gitmessageの記載内容](https://qiita.com/mnishiguchi/items/aa198ced2a516b67341d#git-%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8%E3%81%AE%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%82%92%E4%BD%9C%E3%82%8B)
+  - [コミットコメントのprefix](https://qiita.com/itosho/items/9565c6ad2ffc24c09364)
