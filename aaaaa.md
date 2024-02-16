@@ -14,7 +14,7 @@ gitの運用方針を整理
 | feature | 個人開発ブランチ<br>developブランチへマージしたfeatureブランチはリモートブランチから削除すること | 開発者 |
 
 
-![gitflow]((https://github.com/<user>/<repository>/gitflow.png)
+![gitflow](gitflow.png)
 
 ***
 ***
