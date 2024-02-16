@@ -100,6 +100,7 @@ gitの運用方針を整理
    ```
    main ← develop
    ```
+   $${\color{red}Red}$$
    $${\color{red}Red※マージ方法は`Rebase and merge`で行う事（mainとdevelopのコミットログを一致させるため）}$$
 
 1. mainブランチをローカルで最新化
