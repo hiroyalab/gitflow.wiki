@@ -37,17 +37,20 @@ gitの運用方針を整理
 
  - コミットメッセージルール
 
-    .gitmessageを設定
+   リポジトリ直下に`.gitmessage`を定義
 
-    ```
-    git config --local commit.template .gitmessage
-    ``` 
+   [.gitmessageサンプル](https://github.com/hiroyalab/gitflow/wiki/files/.gitmessage)
 
-    `git commit -m`を使用せず以下を実行すると.gitmessageに記載されたテンプレートが表示される
+   リポジトリローカルで`commit.template`を利用するように設定
+   ```
+   git config --local commit.template .gitmessage
+   ``` 
 
-    ```
-    git commit
-    ```
+   `git commit -m`を使用せず以下を実行すると.gitmessageに記載されたテンプレートが表示される
+
+   ```
+   git commit
+   ```
 
    エディタが開くのでメッセージを入力し、`:wq`で閉じる
 
@@ -56,6 +59,8 @@ gitの運用方針を整理
 
 
 ### 検証環境用ブランチ
+
+検証環境用ブランチは環境依存の定義ファイル等があるため、developをベースにして独立したブランチとして管理する。
 
 1. developからブランチ作成
 
@@ -71,7 +76,7 @@ gitの運用方針を整理
 
     ![update](https://github.com/hiroyalab/gitflow/wiki/images/update.png)
 
-1. developの最新を取り込む
+1. リリースのタイミングなどで、developの最新を取り込む
 
     ```
     git pull origin develop
@@ -87,7 +92,9 @@ gitの運用方針を整理
 ***
 ***
 
-## リリース運用
+## 本番リリース運用
+
+運用次第だが、ここではgitのタグ作成をリリースの準備作業として運用方針を記載する。
 
 1. mainブランチへプルリクエスト
    ```
@@ -157,6 +164,8 @@ gitの運用方針を整理
 ***
 
 ## VSCodeでのgit利用方法
+
+gitコマンドでの利用は個人のスキル、理解度によって運用しづらい事を考慮し、VSCodeでのgit利用方法を記載する。
 
 1. リポジトリのクローン
 
@@ -235,6 +244,8 @@ gitの運用方針を整理
 
 
 ## リポジトリ設定(settings)
+gitリポジトリの設定。（ライブラリ管理者向け）
+
 [個人開発用のGitHubリポジトリで設定した項目たち](https://peno022.hatenablog.com/entry/github-repository-settings)
 
 ### General（基本設定）
