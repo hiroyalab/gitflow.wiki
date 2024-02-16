@@ -100,8 +100,7 @@ gitの運用方針を整理
    ```
    main ← develop
    ```
-   $${\color{red}Red}$$
-   $${\color{red}Red※マージ方法はで行う事（mainとdevelopのコミットログを一致させるため}$$
+   ${\color{red}Red※マージ方法は`r`で行う事（mainとdevelop）のコミットログを一致させるため}$
 
 1. mainブランチをローカルで最新化
 
